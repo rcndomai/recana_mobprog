@@ -8,16 +8,19 @@ class NewsfeedCard extends StatelessWidget {
   final String postContent;
   final String date;
   final String? profileImage;
-  final int? numOfLikes;
-  final bool? hasImage;
+  final int numOfLikes;
+  final bool hasImage;
+  final String? postImage;
+  
   const NewsfeedCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
     this.profileImage,
-    this.numOfLikes,
-    this.hasImage,
+    this.numOfLikes = 0,
+    this.hasImage = false,
+    this.postImage,
   });
 
   @override
@@ -76,18 +79,22 @@ class NewsfeedCard extends StatelessWidget {
                 Icon(Icons.more_horiz),
               ],
             ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
+            SizedBox(height: ScreenUtil().setHeight(6)),
             // post Content
             CustomText(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
               color: Colors.black,
             ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            hasImage == true
-                ? const Image(image: AssetImage('assets/images/cdc.jpg'))
-                : SizedBox.shrink(),
-
+            if (hasImage && postImage != null) ...[
+              SizedBox(height: 9.h),
+              Image.asset(
+                postImage!,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ],
+            SizedBox(height: 8.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -123,13 +130,13 @@ class NewsfeedCard extends StatelessWidget {
               ],
             ),
             Divider(
-              height: ScreenUtil().setHeight(1),
+              height: ScreenUtil().setHeight(2),
               thickness: 1,
               color: Colors.grey[300],
             ),
             Padding(
               padding: EdgeInsets.symmetric(
-                vertical: ScreenUtil().setHeight(6),
+                vertical: ScreenUtil().setHeight(8),
               ),
               child: Align(
                 alignment: Alignment.centerRight,
@@ -139,15 +146,16 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               children: [
                 CircleAvatar(
-                  radius: ScreenUtil().setWidth(10),
-                  backgroundImage: const AssetImage('assets/icons/ccitdp.jpg'),
+                  radius: ScreenUtil().setWidth(12),
+                  backgroundImage: 
+                  const AssetImage('assets/icons/dp.jpg'),
                 ),
-                SizedBox(width: ScreenUtil().setWidth(5)),
+                SizedBox(width: ScreenUtil().setWidth(7)),
                 Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: ScreenUtil().setWidth(8),
                   ),
-                  height: ScreenUtil().setHeight(30),
+                  height: ScreenUtil().setHeight(28),
                   width: ScreenUtil().setWidth(330),
                   decoration: BoxDecoration(
                     color: Colors.grey[200],
@@ -245,4 +253,4 @@ class CommentIcon extends StatelessWidget {
       visualDensity: VisualDensity.compact,
     );
   }
-}
+} 
