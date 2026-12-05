@@ -1,12 +1,12 @@
 # recana_mobprog
 
-## Lab Activity 3: discussion
+#### Lab Activity 3: discussion
 
 In order to integrate th custom widgets in different screens, I seperated the reusable components like PostCard, CustomInfo, and NotificationWidget in the lib/widgets/ folder with customizable parameters. By importing these widgets into screens like NewsfeedScreen and ProfileScreen, I was able to reuse the exact same UI layouts—such as displaying PostCard on both the main feed and the profile's Posts tab—simply by passing different user data and images into them.
 
 During the integration, I encountered a few errors, including a No MaterialLocalizations found runtime error on the TabBar, mismatched class names and parameters between files, and crashes when loading network URLs or empty image paths. I fixed these by switching the imports from material_ui to Flutter's built-in package:flutter/material.dart, aligning the widget names and required arguments across all screens, and adding simple http and empty-string checks so the widgets can smoothly handle asset images, network images, and default fallback icons.
 
-## Lab Activity 2: discussion
+#### Lab Activity 2: discussion
 
 I managed the newsfeed posts and notifications efficiently by using reusable NewsfeedCard and NotificationWidget components, then passing each post's or notification's information such as the name, text, date, and image path as parameters.
 
@@ -14,7 +14,7 @@ For the enhancement, I added support for optional photos in newsfeed posts, prof
 
 One challenge was that image paths were provided but the widgets were not displaying the images; I addressed this by rendering post photos with Image.asset when an image is enabled and using CircleAvatar with the supplied profile image path. I also checked that the paths match the asset filenames and that the asset folders are registered in pubspec.yaml. This made the feed and notifications easier to maintain while keeping their content and images consistent.
 
-## Lab Activity 1: discussion
+#### Lab Activity 1: discussion
 
 Integrating Images in the Newsfeed
 
