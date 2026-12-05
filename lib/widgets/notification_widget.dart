@@ -1,5 +1,5 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:recana_mobprog/widgets/custom_text.dart';
 
 class NotificationWidget extends StatelessWidget {
@@ -16,44 +16,67 @@ class NotificationWidget extends StatelessWidget {
   final String description;
   final String profileImage;
 
+  bool _isNetworkImage(String path) {
+    return path.startsWith('http://') || path.startsWith('https://');
+  }
+
+  Widget _buildAvatar() {
+    if (profileImage.trim().isEmpty) {
+      return CircleAvatar(
+        radius: ScreenUtil().setWidth(22),
+        backgroundColor: Colors.grey[300],
+        child: const Icon(Icons.person, color: Colors.black54),
+      );
+    }
+
+    if (_isNetworkImage(profileImage)) {
+      return CircleAvatar(
+        radius: ScreenUtil().setWidth(22),
+        backgroundColor: Colors.grey[300],
+        backgroundImage: NetworkImage(profileImage),
+        onBackgroundImageError: (_, _) {},
+      );
+    }
+
+    return CircleAvatar(
+      radius: ScreenUtil().setWidth(22),
+      backgroundColor: Colors.grey[300],
+      backgroundImage: AssetImage(profileImage),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          Row(
-            children: [
-              CircleAvatar(
-                radius: ScreenUtil().setWidth(22),
-                backgroundImage: AssetImage(profileImage),
-              ),
-              SizedBox(width: ScreenUtil().setSp(18)),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomText(
-                    text: name,
-                    fontSize: ScreenUtil().setSp(20),
-                    color: Colors.black,
-                    fontWeight: FontWeight.w800,
-                  ),
-                  CustomText(
-                    text: 'Post: $post',
-                    fontSize: ScreenUtil().setSp(13),
-                    color: Colors.black,
-                  ),
-                  CustomText(
-                    text: description,
-                    fontSize: ScreenUtil().setSp(12),
-                    color: Colors.black,
-                    fontStyle: FontStyle.italic,
-                  ),
-                ],
-              ),
-            ],
+          _buildAvatar(),
+          SizedBox(width: ScreenUtil().setSp(18)),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CustomText(
+                  text: name,
+                  fontSize: ScreenUtil().setSp(20),
+                  color: Colors.black,
+                  fontWeight: FontWeight.w800,
+                ),
+                CustomText(
+                  text: 'Post: $post',
+                  fontSize: ScreenUtil().setSp(13),
+                  color: Colors.black,
+                ),
+                CustomText(
+                  text: description,
+                  fontSize: ScreenUtil().setSp(12),
+                  color: Colors.black,
+                  fontStyle: FontStyle.italic,
+                ),
+              ],
+            ),
           ),
-          const Spacer(),
           const Icon(Icons.more_horiz),
         ],
       ),

@@ -1,10 +1,12 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:recana_mobprog/constant.dart';
 import 'package:recana_mobprog/screens/newsfeed_screen.dart';
 import 'package:recana_mobprog/widgets/custom_text.dart';
 import 'package:recana_mobprog/screens/notification_screen.dart';
 import 'package:recana_mobprog/screens/profile_sceen.dart';
-import 'package:material_ui/material_ui.dart';
+
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

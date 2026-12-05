@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:recana_mobprog/widgets/notification_widget.dart';
 
 class NotificationScreen extends StatelessWidget {

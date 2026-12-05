@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 
 const Color fbPrimary = Color.fromARGB(255, 248, 149, 1);
 const Color fbSecondary = Color.fromARGB(255, 179, 98, 0);

@@ -1,5 +1,5 @@
-import 'package:recana_mobprog/widgets/newsfeed_card.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:recana_mobprog/widgets/post_card.dart';
+import 'package:flutter/widgets.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -8,15 +8,15 @@ class NewsfeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        NewsfeedCard(
+        PostCard(
           userName: 'Fiona Mai Recaña',
-          profileImage: 'assets/icons/dp.jpg',
+          profileImage: 'assets/icons/newdp.jpg',
           postContent: 'pa send napo size ng damit ng mga inaanak ko para mabilhan kona sila ng siomai',
           date: '10 minutes ago',
           numOfLikes: 67,
           hasImage: false,
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Third year curse',
           profileImage: 'assets/icons/ewan.jpg',
           postContent: 'ah eh ah eh',
@@ -25,7 +25,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: true,
           postImage: 'assets/images/capstone.jpg',
         ),        
-        NewsfeedCard(
+        PostCard(
           userName: 'Bulldogs Sports Zone',
           profileImage: 'assets/icons/buszdp.jpg',
           postContent:
@@ -44,7 +44,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: true,
           postImage: 'assets/images/cdc.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Mai Rodil',
           profileImage: 'assets/icons/default.jpg',
           postContent: 'mwrry christmasf aksla kp ba tayp hanfgang dulp',
@@ -54,7 +54,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: false,
 
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Hezekiah Magalona',
           profileImage: 'assets/icons/hez.jpg',
           postContent: 'anong nonchalant aq wla tlga akong pakealam',
@@ -64,17 +64,17 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: false,
 
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Stephanie Nicole Suelto',
           profileImage: 'assets/icons/steph.jpg',
-          postContent: '#satire',
+          postContent: 'yung lalagyan na raw nila ng tax ang kape, kaya naghanap ka na lang ng bagong pampagising #satire',
 
           date: 'a day ago',
           numOfLikes: 9,
           hasImage: true,
-          postImage: 'assets/images/pampagising.jpg',
+          postImage: 'assets/images/stephpampagising.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'I miss you so much my love grabe na pangungulila ko sayo',
           profileImage: 'assets/icons/transpo.jpg',
           postContent: '2026 Panghe-ritage Sites: Same smell, different year',
@@ -84,7 +84,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: true,
           postImage: 'assets/images/panghe.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Junjun Salarzon',
           profileImage: 'assets/icons/junjun.jpg',
           postContent: 'ang lungkot prng gusto ko mag yosi kahit di ako marunong',
@@ -93,7 +93,7 @@ class NewsfeedScreen extends StatelessWidget {
           numOfLikes: 32,
           hasImage: false,
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'NU College of Computing & Information Technologies Student Council',
           profileImage: 'assets/icons/ccitdp.jpg',
           postContent: 'PoCCITibo sa bawat aksyon, kasangga sa lahat ng CCITwasyon. 📀\n\n'
@@ -111,7 +111,7 @@ class NewsfeedScreen extends StatelessWidget {
           postImage: 'assets/images/s1nag.jpg',
 
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Jai Sena',
           profileImage: 'assets/icons/jaisena.jpg',
           postContent: 'DDS ako ever since, pero kagabi napanaginipan ko si tatay digong. lumapit siya sakin habang may dramatic background music tapos sabi niya, “anak, iboto mo si madam leni sa 2028, siya ang tunay na pinagkakatiwalaan ko bilang dati kong vp.” pagkagising ko, basa unan ko sa luha. this is the sign. 💚🥺🥹#DuterteForLeni',
