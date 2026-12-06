@@ -240,10 +240,14 @@ Widget _posts() {
       mainAxisSpacing: 10,
       crossAxisCount: 2,
       children: <Widget>[
-        Image.network(
+        Container(
+          padding: const EdgeInsets.all(8),
+          color: Color.fromARGB(255, 248, 149, 1),
+          child: Image.network(
           'https://scontent.fmnl25-1.fna.fbcdn.net/v/t39.99422-6/933165833_2365865377590147_446215969098041481_n.png?stp=dst-jpg_tt6&cstp=mx1091x808&ctp=s1091x808&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEu419aA0u3R4efu2oxoGY0_gZAqvTRlc_-BkCq9NGVzzgRMMc0xvyas7DNqUBXdbWXkMjt2ILSitL2nuofHUAg&_nc_ohc=xA1yS4BHEBUQ7kNvwGfpnjp&_nc_oc=AdpQPJj62Ro6RrsN915aAPEfHxulK0cBM6Zr6PPGyuek7Ghd0d1DDO7D99DaDXMZxq5JYAmAg3rblXJnEPzsID6_&_nc_zt=14&_nc_ht=scontent.fmnl25-1.fna&_nc_gid=kBXxshmhO4TDCLTGDqRTZw&_nc_ss=7b3a8&oh=00_AQWWJ12bFtdrkXZ9CfXPP8FSfIQmsIqdhulQdES6bNgD4w&oe=6B1A7C47',
           fit: BoxFit.cover,
-        ), // Image.network
+          ), // Image.network
+        ),
         Container(
           padding: const EdgeInsets.all(8),
           color: Color.fromARGB(255, 248, 149, 1),
