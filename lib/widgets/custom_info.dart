@@ -1,42 +1,92 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:recana_mobprog/constant.dart';
+import 'package:recana_mobprog/screens/detail_screen.dart';
 import 'package:recana_mobprog/widgets/custom_text.dart';
 
 class CustomInfo extends StatelessWidget {
-  final String name;
-  final String post;
-  final String description;
-  final String avatarImage;
-  final String profileImage;
-
   const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
-    required this.avatarImage,
-    required this.profileImage,
+    this.avatarImage,
+    this.icon = const Icon(Icons.person),
+    this.date = '',
+    this.numOfLikes = 0,
+    this.atProfiles = false,
+    this.imageUrl = '', required String profileImage,
   });
+
+  final String? avatarImage;
+  final String name;
+  final String post;
+  final String description;
+  final Icon icon;
+  final String date;
+  final int numOfLikes;
+  final bool atProfiles;
+  final String imageUrl;
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: CircleAvatar(
-        radius: ScreenUtil().setWidth(20),
-        backgroundImage: NetworkImage(avatarImage),
-      ),
-      title: CustomText(
-        text: '$name • $post',
-        fontSize: ScreenUtil().setSp(13),
-        color: Colors.black,
-        fontWeight: FontWeight.bold,
-      ),
-      subtitle: CustomText(
-        text: description,
-        fontSize: ScreenUtil().setSp(12),
-        color: Colors.grey,
-      ),
-    );
+    return Container(
+      padding: EdgeInsets.all(ScreenUtil().setSp(15)),
+      child: InkWell(
+        onTap: () {
+          (atProfiles)
+              ? print('Navigating to profile of $name')
+              : Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DetailScreen(
+                      userName: name,
+                      postContent: post,
+                      date: date,
+                      numOfLikes: numOfLikes,
+                      imageUrl: imageUrl,
+                      profileImageUrl: avatarImage ?? '',
+                    ), // DetailScreen
+                  ), // MaterialPageRoute
+                );
+        },
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: ScreenUtil().setSp(25),
+              backgroundImage: avatarImage != null
+                  ? NetworkImage(avatarImage!)
+                  : null,
+              child: avatarImage == null ? Icon(Icons.person) : null,
+            ), // CircleAvatar
+            SizedBox(width: ScreenUtil().setSp(10)),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CustomText(
+                  text: name,
+                  fontSize: ScreenUtil().setSp(20),
+                  color: fbDarkPrimary,
+                  fontWeight: FontWeight.w800,
+                ), // CustomText
+                CustomText(
+                  text: 'Posted: $post',
+                  fontSize: ScreenUtil().setSp(13),
+                  color: fbDarkPrimary,
+                ), // CustomText
+                CustomText(
+                  text: description,
+                  fontSize: ScreenUtil().setSp(12),
+                  color: fbDarkPrimary,
+                  fontStyle: FontStyle.italic,
+                ), // CustomText
+              ],
+            ), // Column
+            const Spacer(),
+            const Icon(Icons.more_horiz),
+          ],
+        ), // Row
+      ), // InkWell
+    ); // Container
   }
 }

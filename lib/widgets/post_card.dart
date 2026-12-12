@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:recana_mobprog/constant.dart';
 import 'package:recana_mobprog/widgets/custom_text.dart';
@@ -41,7 +41,7 @@ class PostCard extends StatelessWidget {
         radius: ScreenUtil().setWidth(18),
         backgroundColor: Colors.grey[300],
         backgroundImage: NetworkImage(profileImage!),
-        onBackgroundImageError: (_, __) {},
+        onBackgroundImageError: (_, _) {},
       );
     }
 
