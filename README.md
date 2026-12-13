@@ -1,5 +1,8 @@
 # recana_mobprog
 
+#### Lab Activity 4: discussion
+I added three main enhancements to improve navigation, image handling, and interactivity across the app. First, I made PostCard clickable so tapping any post on the feed smoothly navigates to DetailScreen with its full details, just like how notifications work. Second, I updated the notification items to display profile images while falling back to a default person icon whenever an image path is missing or empty. Lastly, I converted DetailScreen into a stateful widget so clicking the Like button updates and increments the like count in real time.
+
 #### Lab Activity 3: discussion
 
 In order to integrate th custom widgets in different screens, I seperated the reusable components like PostCard, CustomInfo, and NotificationWidget in the lib/widgets/ folder with customizable parameters. By importing these widgets into screens like NewsfeedScreen and ProfileScreen, I was able to reuse the exact same UI layouts such as displaying PostCard on both the main feed and the profile's Posts tab simply by passing different user data and images into them.
